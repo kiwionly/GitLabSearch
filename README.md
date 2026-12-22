@@ -83,9 +83,9 @@ List<Result> list = searcher.searchByGroupIds(List.of(id), "keyword");
 
 // print search result
 for (Result res : list) {
-	System.out.println(pink(res.getName()));
-	System.out.println(blue(res.getUrl()));					
-	System.out.println(yellow(res.getData()).replaceAll("(?i)" + Pattern.quote(query), green("$0")));
+	System.out.println(res.getName());
+	System.out.println(res.getUrl());					
+	System.out.println(res.getData().replaceAll("(?i)" + Pattern.quote(query), "$0"));
 	System.out.println();
 }
 ```
