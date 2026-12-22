@@ -77,8 +77,14 @@ public class GitLabSearch {
 		final OkHttpClient.Builder builder = new OkHttpClient.Builder();
 		builder.sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager) trustAllCerts[0]);
 
+//		builder.callTimeout(timeOut, TimeUnit.SECONDS);
+//		builder.connectTimeout(180, TimeUnit.SECONDS);
+		
 		builder.callTimeout(timeOut, TimeUnit.SECONDS);
-		builder.connectTimeout(180, TimeUnit.SECONDS);
+		builder.connectTimeout(timeOut, TimeUnit.SECONDS);
+		builder.readTimeout(timeOut, TimeUnit.SECONDS);
+		builder.writeTimeout(timeOut, TimeUnit.SECONDS);
+		builder.retryOnConnectionFailure(false);
 
 		return builder.build();
 
@@ -108,17 +114,17 @@ public class GitLabSearch {
 
 		Request request = new Request.Builder().url(url).addHeader("Authorization", "Bearer " + token).build();
 
-		Response response = client.newCall(request).execute();
+		try(Response response = client.newCall(request).execute()) {
+			
+			if(!response.isSuccessful()) {
+				throw new IOException(response.message());
+			}
 
-		if(!response.isSuccessful()) {
-			throw new IOException(response.message());
-		}
-
-		String data = response.body().string();
-
-		response.close();
-
-		return data;
+			String data = response.body().string();
+			
+			return data;
+			
+		}		
 	}
 
 	private interface Mapper<T> {
@@ -377,6 +383,8 @@ public class GitLabSearch {
 
 			}));
 		}
+		
+		executor.shutdown();
 
 		print("Searching in %d projects ...\n", projects.size());
 
@@ -412,9 +420,7 @@ public class GitLabSearch {
 			}
 		}
 
-		long end = System.currentTimeMillis() - start;
-
-		executor.shutdown();
+		long end = System.currentTimeMillis() - start;		
 		
 		print("\nDone search for %d projects, total time took %dms\n", projects.size(), end);
 

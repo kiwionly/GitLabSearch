@@ -78,20 +78,13 @@ searcher.setPoolSize(10);  // set before call search method, default 10,
 
 String query = "my search query"; // case insensitive
 
-//	List<SearchResult> list = searcher.searchByGroupIds(List.of(123L, 456L), query);
-List<SearchResult> list = searcher.searchWithKeyword("myproject", query);
+List<Result> list = searcher.searchByGroupIds(List.of(2143L), "Flexciton");
 
 // print search result
-for (SearchResult sr : list) {
-								
-	for (Result res : sr.getResultList()) {
-		System.out.println(res.getName());
-		System.out.println(res.getUrl());
-		
-		for (SearchBlob sb : sr.getSearchBlobList()) {
-			System.out.println(sb.getData());
-		}
-	}
-	
-}	
+for (Result res : list) {
+	System.out.println(pink(res.getName()));
+	System.out.println(blue(res.getUrl()));					
+	System.out.println(yellow(res.getData()).replaceAll("(?i)" + Pattern.quote(query), green("$0")));
+	System.out.println();
+}
 ```
