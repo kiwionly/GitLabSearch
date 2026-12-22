@@ -8,7 +8,7 @@ You can use it as library or command.
 #### Gradle
 
 ```groovy
-implementation 'io.github.kiwionly:gitlab-search:1.2.0'
+implementation 'io.github.kiwionly:gitlab-search:1.3.0'
 ```
 
 #### Maven
@@ -17,7 +17,7 @@ implementation 'io.github.kiwionly:gitlab-search:1.2.0'
 <dependency>
     <groupId>io.github.kiwionly</groupId>
     <artifactId>gitlab-search</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
 </dependency>
 ```
 
@@ -78,7 +78,8 @@ searcher.setPoolSize(10);  // set before call search method, default 10,
 
 String query = "my search query"; // case insensitive
 
-List<Result> list = searcher.searchByGroupIds(List.of(2143L), "Flexciton");
+
+List<Result> list = searcher.searchByGroupIds(List.of(id), "keyword");
 
 // print search result
 for (Result res : list) {
@@ -88,3 +89,5 @@ for (Result res : list) {
 	System.out.println();
 }
 ```
+
+
